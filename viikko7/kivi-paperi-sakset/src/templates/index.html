@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kivi-paperi-sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='game.js') }}" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Kivi-paperi-sakset</h1>
+    <p>Valitse pelimuoto ja pelaa. Peli päättyy, kun pelaajalla on vähintään kolme voittoa ja kahden voiton johto.</p>
+    <form id="new-game-form">
+      <label for="mode">Pelimuoto</label>
+      <select id="mode" name="mode">
+        <option value="a">Kaksinpeli</option>
+        <option value="b">Helppo tekoäly</option>
+        <option value="c">Vaikea tekoäly</option>
+      </select>
+      <button type="submit">Aloita uusi peli</button>
+    </form>
+    <section id="game" aria-live="polite" hidden>
+      <h2>Pelitilanne: <span id="score">0 - 0</span></h2>
+      <p>Tasapelit: <span id="draws">0</span></p>
+      <form id="move-form">
+        <label id="move-label" for="first-move">Ensimmäisen pelaajan siirto</label>
+        <select id="first-move" name="first_move">
+          <option value="k">Kivi</option>
+          <option value="p">Paperi</option>
+          <option value="s">Sakset</option>
+        </select>
+        <label id="second-label" for="second-move" hidden>Toisen pelaajan siirto</label>
+        <select id="second-move" name="second_move" hidden>
+          <option value="k">Kivi</option>
+          <option value="p">Paperi</option>
+          <option value="s">Sakset</option>
+        </select>
+        <button id="move-button" type="submit">Tee siirto</button>
+      </form>
+    </section>
+    <p id="message" role="status"></p>
+  </main>
+</body>
+</html>
